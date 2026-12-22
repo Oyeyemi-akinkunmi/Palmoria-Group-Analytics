@@ -5,7 +5,6 @@
 - [Tools](#tools)
 - [Approach](#approach)
 - [Exploratory Data Analysis](#exploratory-data-analysis)
-- [Data Analysis](#data-analysis)
 - [Results](#results)
 - [Recommendations](#recommendations)
 - [Limitation](#limitation)
@@ -39,44 +38,7 @@ Some data wrangling processes include:
 6. Computed using functions and formulas in Excel, total amount to be paid to individual employees (salary inclusive of bonus)
 7. Maximized power of DAX in PowerBI to compute the total amount to be paid out per region and company-wide.
 
-### Data Analysis
-- PowerBI DAX:
 
-`Employees above $90k = CALCULATE(COUNT(Data[Salary]), Data[Net Salary] >=90000)
-Employees Below $90k = CALCULATE(COUNT(Data[Salary]), Data[Net Salary] <90000)
-Overall net Salary = SUM(Data[Net Salary])
-Total Abuja Amount = CALCULATE(SUM(Data[Net Salary]),Data[Location]="Abuja")
-Total Lagos Amount = CALCULATE(SUM(Data[Net Salary]),Data[Location]="Lagos")
-Total Kaduna Amount = CALCULATE(SUM(Data[Net Salary]),Data[Location]="Kaduna")
-Total Females = CALCULATE(COUNT(Data[Name]),Data[Gender]="Female")
-Total Males = CALCULATE(COUNT(Data[Name]),Data[Gender]="Male")`
-
-- MS Excel Formulas:
-Formula to calculate bonus for each employee based on rating and department:
-`=XLOOKUP(C2,'Bonus Rules'!$B$3:$B$14,XLOOKUP(F2,'Bonus Rules'!$C$2:$G$2,'Bonus Rules'!$C$3:$G$14," "))`
-
-Formula to calculate  bonus:
-`=[@[Bonus %]]*[@Salary]`
-
-Formula to calculate total salary:
-`=[@Bonus]+[@Salary]`
-
-Formula to calculate salary band:
-`=ROUNDDOWN([@Salary]/10000,0)*10000&" - "&ROUNDDOWN([@Salary]/10000,0)*10000+10000`
-
-Formula to count employees by salary band:
-`=COUNTIFS(Table1[Salary],"=>10000",Table1[Salary],"<=19999")
-=COUNTIFS(Table1[Salary],">20000",Table1[Salary],"<=30000")
-=COUNTIFS(Table1[Salary],">30000",Table1[Salary],"<=40000")
-=COUNTIFS(Table1[Salary],">40000",Table1[Salary],"<=50000")
-=COUNTIFS(Table1[Salary],">50000",Table1[Salary],"<=60000")
-=COUNTIFS(Table1[Salary],">60000",Table1[Salary],"<=70000")
-=COUNTIFS(Table1[Salary],">70000",Table1[Salary],"<=80000")
-=COUNTIFS(Table1[Salary],">80000",Table1[Salary],"<=90000")
-=COUNTIFS(Table1[Salary],">90000",Table1[Salary],"<=100000")
-=COUNTIFS(Table1[Salary],">39999",Table1[Salary],"<49999")
-=COUNTIFS(Table1[Salary],">110000",Table1[Salary],"<=120000")
-=COUNTIFS(Table1[Salary],">119999",Table1[Salary],"<=1300000")`
 
 ### Results
 - A total 327( 34.79%) employees are paid above $90,000
